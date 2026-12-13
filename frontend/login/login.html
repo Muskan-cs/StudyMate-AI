@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate AI | Welcome</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="welcome-section">
+        <div class="logo">✦ StudyMate <span>AI</span></div>
+
+        <div class="welcome-content">
+            <div class="tag">✦ YOUR PERSONAL AI LEARNING PARTNER</div>
+            <h1>Your Learning<br>Journey <span>Starts Here.</span></h1>
+            <p>Don't just read. Understand. Remember. Master.</p>
+            <div class="visual">✧ <div class="orbit">✦</div> <div class="book">📚</div> ✧</div>
+        </div>
+
+        <div class="footer-text">Learn smarter. Grow faster. Achieve more.</div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-card">
+
+            <div class="tabs">
+                <button class="tab active" id="signinTab">Sign In</button>
+                <button class="tab" id="signupTab">Create Account</button>
+            </div>
+
+            <div id="signinForm">
+                <h2>Welcome Back!</h2>
+                <p class="subtitle">Continue your learning journey with us.</p>
+
+                <form id="loginForm">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+                    <label>Password</label>
+                    <div class="password-box">
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        <button type="button" class="show" data-target="loginPassword">Show</button>
+                    </div>
+
+                    <div class="options">
+                        <label class="remember"><input type="checkbox"> Remember me</label>
+                        <span>Secure Login</span>
+                    </div>
+
+                    <button class="submit-btn" type="submit">Sign In <span>→</span></button>
+                </form>
+
+                <p class="switch-text">New to StudyMate AI? <a href="#" id="goSignup">Create Account</a></p>
+            </div>
+
+            <div id="signupForm" class="hidden">
+                <h2>Create Account</h2>
+                <p class="subtitle">Start your smarter learning journey today.</p>
+
+                <form id="registerForm">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+
+                    <label>Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+
+                    <label>Password</label>
+                    <div class="password-box">
+                        <input type="password" id="signupPassword" placeholder="Create a password" minlength="8" required>
+                        <button type="button" class="show" data-target="signupPassword">Show</button>
+                    </div>
+
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+
+                    <button class="submit-btn" type="submit">Create Account <span>→</span></button>
+                </form>
+
+                <p class="switch-text">Already have an account? <a href="#" id="goSignin">Sign In</a></p>
+            </div>
+
+            <p id="message"></p>
+            <div class="secure-note">✦ Your learning space, your progress, your future.</div>
+        </div>
+    </div>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>
