@@ -2202,3 +2202,42 @@ label {
 .streak-display small {
     color: #52765B !important;
 }
+
+/* =========================================
+   STUDYMATE AI - LARGER WRITING BOXES
+   Only textarea sizes updated
+========================================= */
+
+/* All answer and writing textareas */
+textarea,
+.answer-input,
+.tutor-input-area textarea,
+#askQuestion,
+#pastedNotes {
+    min-height: 180px !important;
+    padding: 18px !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    resize: vertical !important;
+}
+
+/* Evaluate answer boxes */
+.answer-input {
+    min-height: 200px !important;
+}
+
+/* AI Tutor question box */
+#askQuestion {
+    min-height: 170px !important;
+}
+
+/* Paste notes box */
+#pastedNotes {
+    min-height: 260px !important;
+}
+
+/* Better spacing while typing */
+textarea {
+    overflow-y: auto;
+    border-radius: 12px;
+}
