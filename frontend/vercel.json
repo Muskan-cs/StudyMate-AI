@@ -3,10 +3,6 @@
     {
       "source": "/",
       "destination": "/login/login.html"
-    },
-    {
-      "source": "/index.html",
-      "destination": "/login/login.html"
     }
   ]
 }
