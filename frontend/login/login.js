@@ -114,8 +114,7 @@ document.getElementById("registerForm").addEventListener("submit", async (e) => 
 
         showMessage("Account created! Opening dashboard...", "#35D399");
 
-        window.location.replace("../index.html");
-
+    window.location.replace("../dashboard.html");
     } catch (error) {
         showMessage(error.message);
     } finally {

@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate AI | Your Personal Study Tutor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            <h2>StudyMate AI</h2>
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href="#" class="nav-item active" data-page="dashboardPage">
+                ⌂ Dashboard
+            </a>
+
+            <a href="#" class="nav-item" data-page="materialsPage">
+                ▤ My Materials
+            </a>
+
+            <a href="#" class="nav-item" data-page="aiTutorPage">
+                ✧ AI Tutor
+            </a>
+
+            <a href="#" class="nav-item" data-page="practicePage">
+                ☷ Practice Questions
+            </a>
+
+            <a href="#" class="nav-item" data-page="progressPage">
+                ◷ My Progress
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>YOUR PERSONAL AI LEARNING COMPANION</p>
+            <h3>Learn smarter. Every day.</h3>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page-section" id="dashboardPage">
+
+            <!-- TOP HEADER -->
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">StudyMate AI learning workspace</p>
+                </div>
+            </header>
+
+
+            <!-- DASHBOARD STATS -->
+            <section class="dashboard-overview">
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">▤</div>
+                        <p>Study Materials</p>
+                        <h2 id="dashboardPDFs">0</h2>
+                        <small>PDFs uploaded</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">◎</div>
+                        <p>Questions Practiced</p>
+                        <h2 id="dashboardAttempts">0</h2>
+                        <small>Answers evaluated</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">↗</div>
+                        <p>Average Score</p>
+                        <h2 id="dashboardAverage">0/10</h2>
+                        <small>Overall performance</small>
+                    </div>
+
+                </div>
+
+
+                <!-- LEARNING ACTIVITY HEATMAP -->
+                <div class="consistency-card">
+
+                    <div class="consistency-heading">
+                        <div>
+                            <h3>Learning Activity</h3>
+                            <p>Your daily study consistency</p>
+                        </div>
+
+                        <div class="streak-display">
+                            <div>
+                                <strong id="currentStreak">0 days</strong>
+                                <small>Current streak</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="heatmap-wrapper">
+                        <div id="consistencyHeatmap" class="heatmap-grid"></div>
+                    </div>
+
+                    <div class="heatmap-legend">
+                        <span>Less</span>
+                        <span class="heat-level level-0"></span>
+                        <span class="heat-level level-1"></span>
+                        <span class="heat-level level-2"></span>
+                        <span class="heat-level level-3"></span>
+                        <span class="heat-level level-4"></span>
+                        <span>More</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PDF UPLOAD -->
+            <section class="upload-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Upload Study Material</h2>
+                        <p>Select a PDF to begin your learning session.</p>
+                    </div>
+                </div>
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">▤</div>
+
+                    <h3>Choose your PDF file</h3>
+
+                    <p>
+                        Extract topics, generate practice questions
+                        and ask your AI tutor.
+                    </p>
+
+                    <input
+                        type="file"
+                        id="pdfFile"
+                        accept=".pdf,application/pdf"
+                        hidden
+                    >
+
+                    <button
+                        class="primary-button"
+                        id="uploadButton"
+                    >
+                        Choose PDF
+                    </button>
+
+                    <p class="file-info" id="fileInfo">
+                        PDF files only
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- NEW: PASTE STUDY NOTES -->
+            <section class="upload-section" id="pasteNotesSection">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>✎ Paste Your Study Notes</h2>
+                        <p>
+                            No PDF? Simply paste your notes and let AI
+                            turn them into a personal tutor.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">✎</div>
+
+                    <h3>Enter your study material</h3>
+
+                    <p>
+                        Paste class notes, textbook content or
+                        your own study material below.
+                    </p>
+
+                    <textarea
+                        id="pastedNotes"
+                        rows="9"
+                        maxlength="60000"
+                        placeholder="Paste your study notes here...
+
+Example:
+Operating System is system software that manages computer hardware and software resources.
+
+Functions:
+1. Process Management
+2. Memory Management
+3. File Management
+4. Device Management"
+                        style="width:100%; max-width:750px; padding:16px; margin:18px 0; border-radius:12px; border:1px solid var(--border); background:var(--card-light); color:var(--heading); font-family:inherit; font-size:15px; resize:vertical;"
+                    ></textarea>
+
+                    <button
+                        class="primary-button"
+                        id="analyzeNotesButton"
+                        type="button"
+                    >
+                        ✨ Analyze My Notes
+                    </button>
+
+                    <p
+                        class="file-info"
+                        id="notesStatus"
+                        aria-live="polite"
+                    >
+                        Paste your notes to get started.
+                    </p>
+
+                    <div
+                        id="notesResults"
+                        style="width:100%; max-width:750px; margin-top:20px; text-align:left;"
+                    ></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LEARNING TOOLS -->
+            <section class="features-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Learning Tools</h2>
+                        <p>AI-powered tools for effective learning.</p>
+                    </div>
+                </div>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <div class="feature-icon purple">✧</div>
+                        <h3>AI Topic Explorer</h3>
+                        <p>Discover important topics from your PDF.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon blue">☷</div>
+                        <h3>Practice Questions</h3>
+                        <p>Test your understanding with AI questions.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon pink">💬</div>
+                        <h3>Ask AI Tutor</h3>
+                        <p>Get explanations from your study material.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon green">✓</div>
+                        <h3>Answer Evaluation</h3>
+                        <p>Receive scores and improvement feedback.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- STUDY RESULTS -->
+            <section class="results-section" id="resultsSection">
+
+                <h2>Your Study Material</h2>
+
+                <div id="results">
+                    <p class="empty-message">
+                        Upload a PDF to see your learning results here.
+                    </p>
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- MY MATERIALS PAGE -->
+        <section class="page-section" id="materialsPage" hidden>
+
+            <header class="section-heading">
+                <h2>My Study Materials</h2>
+                <p>Your uploaded study materials are available here.</p>
+            </header>
+
+            <div class="results-section">
+
+                <div id="materialsList">
+                    <p class="empty-message">
+                        No materials uploaded yet. Upload a PDF from Dashboard.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI TUTOR PAGE -->
+        <section class="page-section" id="aiTutorPage" hidden>
+
+            <header class="section-heading">
+                <h2>Ask Your AI Tutor</h2>
+                <p>Ask questions from your uploaded study material.</p>
+            </header>
+
+            <div class="results-section">
+
+                <div class="tutor-container">
+
+                    <div class="tutor-input-area">
+
+                        <label for="languageSelect">
+                            Choose Learning Language:
+                        </label>
+
+                        <select id="languageSelect">
+                            <option value="English">English</option>
+                            <option value="Hindi">Hindi</option>
+                            <option value="Hinglish">Hinglish</option>
+                        </select>
+
+                        <textarea
+                            id="askQuestion"
+                            placeholder="Type your question here..."
+                            rows="4"
+                        ></textarea>
+
+                        <button
+                            class="primary-button"
+                            id="askButton"
+                        >
+                            Ask AI Tutor
+                        </button>
+
+                    </div>
+
+                    <div id="tutorAnswer" class="tutor-answer">
+
+                        <p class="empty-message">
+                            Your AI tutor's answer will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRACTICE QUESTIONS PAGE -->
+        <section class="page-section" id="practicePage" hidden>
+
+            <header class="section-heading">
+                <h2>Practice Questions</h2>
+                <p>Test your knowledge with AI-generated questions.</p>
+            </header>
+
+            <div class="results-section" id="practiceResults">
+
+                <p class="empty-message">
+                    Generate questions from your uploaded PDF to practice here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MY PROGRESS PAGE -->
+        <section class="page-section" id="progressPage" hidden>
+
+            <header class="section-heading">
+                <h2>My Learning Progress</h2>
+                <p>Track your learning performance and improvement.</p>
+            </header>
+
+
+            <!-- PROGRESS CARDS -->
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon purple">▤</div>
+                    <h3>Total Attempts</h3>
+                    <h2 id="totalAttempts">0</h2>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon blue">★</div>
+                    <h3>Total Marks</h3>
+                    <h2 id="totalMarks">0 / 0</h2>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon green">↗</div>
+                    <h3>Average Score</h3>
+                    <h2 id="averageScore">0 / 10</h2>
+                </div>
+
+            </div>
+
+
+            <!-- LEARNING SUMMARY -->
+            <div class="results-section">
+
+                <h3>Learning Summary</h3>
+
+                <p id="progressMessage">
+                    Start practising to track your progress!
+                </p>
+
+            </div>
+
+
+            <!-- TOPIC PERFORMANCE -->
+            <div class="results-section">
+
+                <h3>Topic-wise Performance</h3>
+
+                <p>
+                    Track your performance in individual topics.
+                </p>
+
+                <div id="topicProgressList">
+
+                    <p class="empty-message">
+                        Evaluate answers to see topic-wise performance.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- WEAK TOPIC PRACTICE -->
+            <div class="results-section">
+
+                <h3>Improve Your Weak Topics</h3>
+
+                <p>
+                    Focus on topics where you need more practice.
+                </p>
+
+                <div id="weakTopicPractice">
+
+                    <p class="empty-message">
+                        Weak topic recommendations will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
