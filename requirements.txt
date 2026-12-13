@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+google-genai
+pymupdf
+python-dotenv
+python-multipart
