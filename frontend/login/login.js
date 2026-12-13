@@ -1,6 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
-
+const API_URL = "https://studymate-ai-yj63.onrender.com";
 const signinTab = document.getElementById("signinTab");
 const signupTab = document.getElementById("signupTab");
 
