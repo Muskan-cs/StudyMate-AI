@@ -177,6 +177,73 @@
             </section>
 
 
+            <!-- NEW: PASTE STUDY NOTES -->
+            <section class="upload-section" id="pasteNotesSection">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>✎ Paste Your Study Notes</h2>
+                        <p>
+                            No PDF? Simply paste your notes and let AI
+                            turn them into a personal tutor.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">✎</div>
+
+                    <h3>Enter your study material</h3>
+
+                    <p>
+                        Paste class notes, textbook content or
+                        your own study material below.
+                    </p>
+
+                    <textarea
+                        id="pastedNotes"
+                        rows="9"
+                        maxlength="60000"
+                        placeholder="Paste your study notes here...
+
+Example:
+Operating System is system software that manages computer hardware and software resources.
+
+Functions:
+1. Process Management
+2. Memory Management
+3. File Management
+4. Device Management"
+                        style="width:100%; max-width:750px; padding:16px; margin:18px 0; border-radius:12px; border:1px solid var(--border); background:var(--card-light); color:var(--heading); font-family:inherit; font-size:15px; resize:vertical;"
+                    ></textarea>
+
+                    <button
+                        class="primary-button"
+                        id="analyzeNotesButton"
+                        type="button"
+                    >
+                        ✨ Analyze My Notes
+                    </button>
+
+                    <p
+                        class="file-info"
+                        id="notesStatus"
+                        aria-live="polite"
+                    >
+                        Paste your notes to get started.
+                    </p>
+
+                    <div
+                        id="notesResults"
+                        style="width:100%; max-width:750px; margin-top:20px; text-align:left;"
+                    ></div>
+
+                </div>
+
+            </section>
+
+
             <!-- LEARNING TOOLS -->
             <section class="features-section">
 

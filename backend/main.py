@@ -833,3 +833,341 @@ def test_gemini():
             status_code=500,
             detail="Gemini connection failed. Check backend terminal."
         )
+# ==========================================
+# 11. PASTE NOTES - AI STUDY TUTOR
+# ==========================================
+
+@app.post("/upload-notes")
+async def upload_notes(notes: str = Form(...)):
+
+    try:
+        if not notes.strip():
+            raise HTTPException(
+                status_code=400,
+                detail="Please paste your study notes."
+            )
+
+        if len(notes) > 60000:
+            raise HTTPException(
+                status_code=400,
+                detail="Notes are too long. Please use up to 60,000 characters."
+            )
+
+        client = get_gemini_client()
+
+        prompt = f"""
+        You are StudyMate AI, a personal study tutor.
+
+        Analyze the following student notes.
+
+        Extract:
+        1. Important topics.
+        2. Simple explanations of each topic.
+        3. Key concepts and definitions.
+
+        RULES:
+        - Use ONLY the provided notes.
+        - Do not add outside information.
+        - Do not invent facts.
+        - Keep explanations simple.
+
+        STUDY NOTES:
+        {notes}
+        """
+
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt
+        )
+
+        if not response.text:
+            raise Exception("Empty AI response")
+
+        return {
+            "message": "Notes processed successfully!",
+            "topics": response.text,
+            "notes": notes
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        print("NOTES UPLOAD ERROR:", repr(e))
+        raise HTTPException(
+            status_code=500,
+            detail="Notes processing failed."
+        )
+
+
+# ==========================================
+# 12. AI TUTOR - ASK FROM NOTES
+# ==========================================
+
+@app.post("/ask-notes")
+async def ask_notes(
+    notes: str = Form(...),
+    question: str = Form(...),
+    language: str = Form("English")
+):
+
+    try:
+        if not notes.strip() or not question.strip():
+            raise HTTPException(
+                status_code=400,
+                detail="Notes and question are required."
+            )
+
+        if len(notes) > 60000:
+            raise HTTPException(
+                status_code=400,
+                detail="Notes are too long."
+            )
+
+        allowed_languages = ["English", "Hindi", "Hinglish"]
+
+        if language not in allowed_languages:
+            language = "English"
+
+        client = get_gemini_client()
+
+        prompt = f"""
+        You are StudyMate AI, a personal study tutor.
+
+        Answer the student's question using ONLY the
+        provided study notes.
+
+        QUESTION:
+        {question}
+
+        LANGUAGE: {language}
+
+        LANGUAGE RULES:
+        1. English: Use simple English.
+        2. Hindi: Use only Devanagari Hindi script.
+        3. Hinglish: Mix Hindi and English in Roman script.
+        4. Keep technical terms in English where useful.
+
+        IMPORTANT:
+        - Explain concepts clearly.
+        - Do not use outside knowledge.
+        - Never invent facts.
+        - If the answer is not present in the notes,
+          clearly say so.
+
+        STUDY NOTES:
+        {notes[:60000]}
+        """
+
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt
+        )
+
+        if not response.text:
+            raise Exception("Empty AI response")
+
+        return {
+            "question": question,
+            "language": language,
+            "answer": response.text
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        print("ASK NOTES ERROR:", repr(e))
+        raise HTTPException(
+            status_code=500,
+            detail="AI Tutor request failed."
+        )
+
+
+# ==========================================
+# 13. GENERATE PRACTICE QUESTIONS FROM NOTES
+# ==========================================
+
+@app.post("/generate-notes-questions")
+async def generate_notes_questions(
+    notes: str = Form(...)
+):
+
+    try:
+        if not notes.strip():
+            raise HTTPException(
+                status_code=400,
+                detail="Please provide study notes."
+            )
+
+        if len(notes) > 60000:
+            raise HTTPException(
+                status_code=400,
+                detail="Notes are too long."
+            )
+
+        client = get_gemini_client()
+
+        prompt = f"""
+        You are StudyMate AI.
+
+        Generate exactly 5 conceptual questions
+        from the given study notes.
+
+        RULES:
+        - Use only the provided notes.
+        - Test actual understanding.
+        - Include easy and medium questions.
+        - Do not provide answers.
+        - Do not invent information.
+
+        Return ONLY the questions in this format:
+
+        1. Question?
+        2. Question?
+        3. Question?
+        4. Question?
+        5. Question?
+
+        STUDY NOTES:
+        {notes[:60000]}
+        """
+
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt
+        )
+
+        if not response.text:
+            raise Exception("Empty AI response")
+
+        return {
+            "message": "Practice questions generated!",
+            "questions": response.text
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        print("NOTES QUESTIONS ERROR:", repr(e))
+        raise HTTPException(
+            status_code=500,
+            detail="Question generation failed."
+        )
+
+
+# ==========================================
+# 14. EVALUATE ANSWER USING NOTES
+# ==========================================
+
+@app.post("/evaluate-notes-answer")
+async def evaluate_notes_answer(
+    notes: str = Form(...),
+    question: str = Form(...),
+    student_answer: str = Form(...)
+):
+
+    try:
+        if not notes.strip() or not question.strip():
+            raise HTTPException(
+                status_code=400,
+                detail="Notes and question are required."
+            )
+
+        if not student_answer.strip():
+            raise HTTPException(
+                status_code=400,
+                detail="Please write your answer."
+            )
+
+        if len(notes) > 60000:
+            raise HTTPException(
+                status_code=400,
+                detail="Notes are too long."
+            )
+
+        client = get_gemini_client()
+
+        prompt = f"""
+        You are StudyMate AI, an educational evaluator.
+
+        Evaluate the student's answer using ONLY
+        the provided study notes.
+
+        QUESTION:
+        {question}
+
+        STUDENT ANSWER:
+        {student_answer}
+
+        STUDY NOTES:
+        {notes[:60000]}
+
+        EVALUATION FORMAT:
+
+        Score: X/10
+        Topic: Topic Name
+
+        Then explain:
+
+        1. What the student answered correctly.
+        2. Important points missing.
+        3. How to improve the answer.
+        4. A better answer based only on the notes.
+
+        RULES:
+        - Give a fair score out of 10.
+        - Check understanding, not exact wording.
+        - Do not expect information absent from notes.
+        - Do not invent facts.
+        - If the notes do not contain enough information
+          to evaluate, write:
+          Score: Not available
+        - Be encouraging and explain mistakes simply.
+        """
+
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt
+        )
+
+        if not response.text:
+            raise Exception("Empty AI response")
+
+        evaluation_text = response.text.strip()
+
+        topic_match = re.search(
+            r"(?im)^\s*\**\s*Topic\s*:\s*(.+?)\s*\**\s*$",
+            evaluation_text
+        )
+
+        topic = (
+            topic_match.group(1).strip()
+            if topic_match
+            else "General"
+        )
+
+        score_match = re.search(
+            r"(?im)^\s*\**\s*Score\s*:\s*(10(?:\.0+)?|[0-9](?:\.\d+)?)\s*/\s*10\b",
+            evaluation_text
+        )
+
+        score = (
+            float(score_match.group(1))
+            if score_match
+            else None
+        )
+
+        return {
+            "message": "Answer evaluated successfully!",
+            "evaluation": evaluation_text,
+            "score": score,
+            "topic": topic
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        print("NOTES EVALUATION ERROR:", repr(e))
+        raise HTTPException(
+            status_code=500,
+            detail="Answer evaluation failed."
+        )

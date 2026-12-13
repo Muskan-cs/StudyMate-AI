@@ -1526,3 +1526,679 @@ input::placeholder {
     background: #93465F;
     color: #FFFFFF;
 }
+
+/* =========================================
+   STUDYMATE AI - FINAL READABILITY PATCH
+   Existing layout and functionality preserved
+========================================= */
+
+:root {
+    --bg: #1B151A;
+    --sidebar: #241820;
+    --card: #30212A;
+    --card-light: #3A2832;
+
+    --primary: #D58A9F;
+    --primary-light: #F0B8C6;
+    --primary-dark: #A95470;
+
+    --heading: #FFF5F6;
+    --text: #EADDE1;
+    --muted: #C2AEB5;
+
+    --border: #59404B;
+    --success: #BBD1A9;
+
+    --gradient: linear-gradient(135deg, #A95470, #D58A9F);
+    --shadow: 0 12px 35px rgba(0, 0, 0, .25);
+}
+
+/* MAIN BACKGROUND */
+
+body {
+    background:
+        radial-gradient(
+            ellipse at 85% 0%,
+            rgba(213, 138, 159, .12),
+            transparent 40%
+        ),
+        var(--bg);
+    color: var(--text);
+}
+
+/* HEADINGS */
+
+.topbar h1,
+.section-heading h2,
+.results-section h2,
+.results-section h3,
+.consistency-heading h3,
+.upload-box h3,
+.feature-card h3,
+.feature-card h2 {
+    color: #FFF5F6 !important;
+}
+
+/* NORMAL TEXT */
+
+.subtitle,
+.section-heading p,
+.consistency-heading p,
+.feature-card p,
+.upload-box p,
+.results-section p,
+.empty-message {
+    color: #CDBBC1 !important;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: #241820;
+    border-color: #59404B;
+}
+
+.menu-title {
+    color: #C2AEB5;
+}
+
+.nav-item {
+    color: #E2CFD5;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: #FFFFFF;
+    background: rgba(213, 138, 159, .18);
+}
+
+/* DASHBOARD STAT CARDS */
+
+.stat-card,
+.stat-card:nth-child(2),
+.stat-card:nth-child(3) {
+    background: linear-gradient(135deg, #3A2832, #30212A);
+    border-color: #644956;
+}
+
+.stat-card p {
+    color: #E1CBD2 !important;
+}
+
+.stat-card h2 {
+    color: #FFFFFF !important;
+}
+
+.stat-card small {
+    color: #C2AEB5 !important;
+}
+
+/* ACTIVITY AND PROGRESS */
+
+.consistency-card,
+.results-section {
+    background: #30212A;
+    border-color: #59404B;
+}
+
+.streak-display {
+    background: #49303B;
+    border-color: #795264;
+}
+
+.streak-display strong {
+    color: #F0B8C6;
+}
+
+/* UPLOAD SECTION */
+
+.upload-box {
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(213, 138, 159, .15),
+            transparent 45%
+        ),
+        #30212A;
+    border-color: #956174;
+}
+
+.upload-box:hover {
+    border-color: #F0B8C6;
+}
+
+.upload-box p {
+    color: #D8C5CB !important;
+}
+
+.file-info {
+    color: #F0B8C6 !important;
+}
+
+/* FEATURE AND QUESTION CARDS */
+
+.feature-card,
+.question-card {
+    background: #35242E;
+    border-color: #59404B;
+}
+
+.feature-card:hover,
+.question-card:hover {
+    border-color: #D58A9F;
+}
+
+.question-card h3 {
+    color: #F0B8C6 !important;
+}
+
+.question-card p {
+    color: #EADDE1 !important;
+}
+
+/* BUTTONS */
+
+.primary-button {
+    background: linear-gradient(135deg, #A95470, #D58A9F);
+    color: #FFFFFF;
+    font-weight: 800;
+    box-shadow: 0 6px 20px rgba(213, 138, 159, .25);
+}
+
+.primary-button:hover {
+    filter: brightness(1.12);
+}
+
+/* TEXT AREAS AND INPUTS */
+
+.tutor-input-area textarea,
+#askQuestion,
+.answer-input,
+#pastedNotes,
+input,
+select,
+textarea {
+    background-color: #211820;
+    color: #FFF5F6;
+    border-color: #644956;
+}
+
+.tutor-input-area textarea:focus,
+#askQuestion:focus,
+.answer-input:focus,
+#pastedNotes:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #D58A9F;
+    box-shadow: 0 0 0 3px rgba(213, 138, 159, .16);
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: #BCA6AE;
+    opacity: 1;
+}
+
+/* AI ANSWERS */
+
+.tutor-answer {
+    background: #3A2832;
+    border-color: #795264;
+    color: #F0E2E6;
+}
+
+.results-section pre {
+    background: #241820;
+    color: #F0E2E6;
+    border-color: #59404B;
+}
+
+/* PASTE NOTES RESULTS */
+
+#notesResults {
+    color: #EADDE1;
+}
+
+#notesResults h2,
+#notesResults h3 {
+    color: #FFF5F6;
+}
+
+#notesResults p,
+#notesResults pre {
+    color: #EADDE1;
+}
+
+/* GENERAL LABELS AND SMALL TEXT */
+
+label {
+    color: #F0E2E6;
+}
+
+small {
+    color: #C2AEB5;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar-track {
+    background: #1B151A;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #795264;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #D58A9F;
+}
+
+::selection {
+    background: #A95470;
+    color: #FFFFFF;
+}
+
+/* =========================================
+   STUDYMATE AI - FINAL ACADEMIC BLUE & TEAL
+   Clean, Professional, Reading-Friendly Theme
+========================================= */
+
+:root {
+    --bg: #F4F7FB;
+    --sidebar: #193653;
+    --card: #FFFFFF;
+    --card-light: #EDF3F8;
+
+    --primary: #176B68;
+    --primary-light: #2B918B;
+    --primary-dark: #125653;
+
+    --heading: #193653;
+    --text: #354B60;
+    --muted: #687D91;
+
+    --border: #DCE5ED;
+    --success: #26856C;
+
+    --gradient: linear-gradient(135deg, #244B78, #176B68);
+    --shadow: 0 8px 25px rgba(25, 54, 83, .07);
+}
+
+/* PAGE */
+
+body {
+    background: #F4F7FB !important;
+    color: #354B60 !important;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: #193653 !important;
+    border-color: #294D6D !important;
+}
+
+.logo h2 {
+    color: #FFFFFF !important;
+}
+
+.logo-icon {
+    background: linear-gradient(135deg, #2B918B, #176B68) !important;
+    box-shadow: 0 5px 18px rgba(23, 107, 104, .25) !important;
+}
+
+.menu-title {
+    color: #AFC4D7 !important;
+}
+
+.nav-item {
+    color: #D5E2EE !important;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: #FFFFFF !important;
+    background: rgba(111, 190, 185, .17) !important;
+    box-shadow: inset 3px 0 #58C3B8 !important;
+}
+
+.sidebar-bottom {
+    background: #244B68 !important;
+    border-color: #416A87 !important;
+}
+
+.sidebar-bottom p {
+    color: #A9DAD5 !important;
+}
+
+.sidebar-bottom h3 {
+    color: #FFFFFF !important;
+}
+
+/* MAIN CONTENT */
+
+.topbar h1,
+.section-heading h2,
+.results-section h2,
+.results-section h3,
+.consistency-heading h3,
+.upload-box h3,
+.feature-card h3,
+.feature-card h2 {
+    color: #193653 !important;
+}
+
+.subtitle,
+.section-heading p,
+.consistency-heading p,
+.feature-card p,
+.upload-box p,
+.results-section p,
+.empty-message {
+    color: #687D91 !important;
+}
+
+/* DASHBOARD STAT CARDS */
+
+.stat-card,
+.stat-card:nth-child(2),
+.stat-card:nth-child(3) {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE5ED !important;
+    box-shadow: 0 8px 25px rgba(25, 54, 83, .06) !important;
+}
+
+.stat-card:hover {
+    border-color: #2B918B !important;
+}
+
+.stat-card p {
+    color: #60768A !important;
+}
+
+.stat-card h2 {
+    color: #193653 !important;
+}
+
+.stat-card small {
+    color: #8293A3 !important;
+}
+
+.stat-icon.purple,
+.purple {
+    background: #E6F1F5 !important;
+    color: #286A91 !important;
+}
+
+.stat-icon.blue,
+.blue {
+    background: #E5EFFB !important;
+    color: #386FA7 !important;
+}
+
+.stat-icon.green,
+.green {
+    background: #E4F3ED !important;
+    color: #27836D !important;
+}
+
+.pink {
+    background: #FCECF0 !important;
+    color: #B45F79 !important;
+}
+
+/* LEARNING ACTIVITY */
+
+.consistency-card,
+.results-section {
+    background: #FFFFFF !important;
+    border-color: #DCE5ED !important;
+    box-shadow: var(--shadow) !important;
+}
+
+.streak-display {
+    background: #EAF4F3 !important;
+    border-color: #CDE5E2 !important;
+}
+
+.streak-display strong {
+    color: #176B68 !important;
+}
+
+.streak-display small {
+    color: #687D91 !important;
+}
+
+/* HEATMAP */
+
+.heatmap-day.level-0,
+.heatmap-legend .level-0 {
+    background: #E8EEF4 !important;
+}
+
+.heatmap-day.level-1,
+.heatmap-legend .level-1 {
+    background: #C9E2E2 !important;
+}
+
+.heatmap-day.level-2,
+.heatmap-legend .level-2 {
+    background: #91C9C5 !important;
+}
+
+.heatmap-day.level-3,
+.heatmap-legend .level-3 {
+    background: #4DA9A2 !important;
+}
+
+.heatmap-day.level-4,
+.heatmap-legend .level-4 {
+    background: #176B68 !important;
+}
+
+.heatmap-day:hover {
+    outline-color: #176B68 !important;
+}
+
+/* PDF AND NOTES UPLOAD */
+
+.upload-box {
+    background: linear-gradient(135deg, #FFFFFF, #EDF5F8) !important;
+    border-color: #A9C9D6 !important;
+    box-shadow: var(--shadow) !important;
+}
+
+.upload-box:hover {
+    border-color: #176B68 !important;
+}
+
+.upload-icon {
+    background: linear-gradient(135deg, #244B78, #176B68) !important;
+}
+
+.file-info {
+    color: #176B68 !important;
+}
+
+/* BUTTONS */
+
+.primary-button {
+    background: linear-gradient(135deg, #244B78, #176B68) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 5px 15px rgba(23, 107, 104, .18) !important;
+}
+
+.primary-button:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 8px 20px rgba(23, 107, 104, .25) !important;
+}
+
+/* FEATURE CARDS */
+
+.feature-card,
+.question-card {
+    background: #FFFFFF !important;
+    border-color: #DCE5ED !important;
+    box-shadow: var(--shadow) !important;
+}
+
+.feature-card:hover,
+.question-card:hover {
+    border-color: #55A9A2 !important;
+}
+
+.feature-card h3,
+.feature-card h2 {
+    color: #193653 !important;
+}
+
+.feature-card p {
+    color: #687D91 !important;
+}
+
+/* RESULTS AND QUESTIONS */
+
+.results-section pre,
+.question-card {
+    background: #F8FAFC !important;
+    border-color: #DCE5ED !important;
+}
+
+.results-section pre {
+    color: #354B60 !important;
+}
+
+.question-card h3 {
+    color: #176B68 !important;
+}
+
+.question-card p {
+    color: #354B60 !important;
+}
+
+/* INPUTS AND TEXTAREAS */
+
+.tutor-input-area textarea,
+#askQuestion,
+.answer-input,
+#pastedNotes,
+input,
+select,
+textarea {
+    background: #FFFFFF !important;
+    color: #193653 !important;
+    border: 1px solid #CBD8E3 !important;
+}
+
+.tutor-input-area textarea:focus,
+#askQuestion:focus,
+.answer-input:focus,
+#pastedNotes:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #2B918B !important;
+    box-shadow: 0 0 0 3px rgba(43, 145, 139, .12) !important;
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: #8999A8 !important;
+    opacity: 1;
+}
+
+label {
+    color: #193653 !important;
+}
+
+/* AI TUTOR ANSWERS */
+
+.tutor-answer {
+    background: #EAF4F3 !important;
+    border-color: #C7E2DE !important;
+    color: #294D50 !important;
+}
+
+#notesResults {
+    color: #354B60 !important;
+}
+
+#notesResults h2,
+#notesResults h3 {
+    color: #193653 !important;
+}
+
+#notesResults p,
+#notesResults pre {
+    color: #354B60 !important;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar-track {
+    background: #EDF2F7 !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #A9BBCB !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #176B68 !important;
+}
+
+/* TEXT SELECTION */
+
+::selection {
+    background: #176B68 !important;
+    color: #FFFFFF !important;
+}
+
+/* LEARNING ACTIVITY - GREEN CONTRIBUTION CUBES */
+
+.heatmap-day.level-0,
+.heatmap-legend .level-0 {
+    background: #E8F0E9 !important;
+    border-color: #DCE8DE !important;
+}
+
+.heatmap-day.level-1,
+.heatmap-legend .level-1 {
+    background: #B7D9BD !important;
+}
+
+.heatmap-day.level-2,
+.heatmap-legend .level-2 {
+    background: #7FC58D !important;
+}
+
+.heatmap-day.level-3,
+.heatmap-legend .level-3 {
+    background: #42A85B !important;
+}
+
+.heatmap-day.level-4,
+.heatmap-legend .level-4 {
+    background: #167C3B !important;
+}
+
+.heatmap-day:hover {
+    outline: 2px solid #167C3B !important;
+    transform: scale(1.25);
+}
+
+/* CURRENT STREAK */
+
+.streak-display {
+    background: #EAF5EC !important;
+    border: 1px solid #C8E5CE !important;
+}
+
+.streak-display strong {
+    color: #167C3B !important;
+}
+
+.streak-display small {
+    color: #52765B !important;
+}

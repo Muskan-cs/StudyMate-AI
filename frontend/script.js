@@ -1549,3 +1549,357 @@ displayWeakTopicPractice();
 
 restoreMaterials();
 window.displayDashboardStats = displayDashboardStats;
+
+// ==========================================
+// 16. PASTE NOTES - COMPLETE AI INTEGRATION
+// ==========================================
+
+let selectedNotes = "";
+
+const pastedNotes = document.getElementById("pastedNotes");
+const analyzeNotesButton = document.getElementById("analyzeNotesButton");
+const notesStatus = document.getElementById("notesStatus");
+const notesResults = document.getElementById("notesResults");
+
+if (analyzeNotesButton && pastedNotes) {
+
+    analyzeNotesButton.addEventListener("click", async () => {
+
+        const notes = pastedNotes.value.trim();
+
+        if (!notes) {
+            notesStatus.textContent = "Please paste your study notes first.";
+            return;
+        }
+
+        selectedNotes = notes;
+
+        analyzeNotesButton.disabled = true;
+        analyzeNotesButton.textContent = "Analyzing Notes...";
+        notesStatus.textContent = "AI is analyzing your study material...";
+
+        notesResults.innerHTML = "";
+
+        const formData = new FormData();
+        formData.append("notes", notes);
+
+        try {
+
+            const response = await fetch(`${API_URL}/upload-notes`, {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Notes analysis failed.");
+            }
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Your Notes Analysis";
+
+            const output = document.createElement("pre");
+            output.textContent = data.topics;
+            output.style.whiteSpace = "pre-wrap";
+            output.style.lineHeight = "1.7";
+
+            notesResults.appendChild(heading);
+            notesResults.appendChild(output);
+
+            notesStatus.textContent = "✓ Notes analyzed successfully!";
+
+            // Generate practice questions button
+            const questionButton = document.createElement("button");
+            questionButton.className = "primary-button";
+            questionButton.textContent = "Generate Practice Questions";
+            questionButton.style.marginTop = "15px";
+
+            notesResults.appendChild(questionButton);
+
+            questionButton.addEventListener("click", () => {
+                generateNotesQuestions(questionButton);
+            });
+
+            // Ask notes tutor section
+            createNotesTutor();
+
+        } catch (error) {
+
+            notesStatus.textContent = "Error: " + error.message;
+            console.error("NOTES ANALYSIS ERROR:", error);
+
+        } finally {
+
+            analyzeNotesButton.disabled = false;
+            analyzeNotesButton.textContent = "✨ Analyze My Notes";
+
+        }
+
+    });
+
+}
+
+
+// ==========================================
+// 17. GENERATE QUESTIONS FROM NOTES
+// ==========================================
+
+async function generateNotesQuestions(button) {
+
+    if (!selectedNotes) {
+        alert("Please analyze your notes first.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Generating Questions...";
+
+    const formData = new FormData();
+    formData.append("notes", selectedNotes);
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/generate-notes-questions`,
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Question generation failed.");
+        }
+
+        const practiceContainer = document.createElement("div");
+        practiceContainer.style.marginTop = "20px";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Practice Questions";
+
+        practiceContainer.appendChild(heading);
+
+        const questions = data.questions
+            .replace(/```[a-z]*\n?/gi, "")
+            .replace(/```/g, "")
+            .split(/\n(?=\s*\d+[\.\):])/)
+            .map(q => q.trim())
+            .filter(q => q.length > 0);
+
+        const finalQuestions = questions.length > 0
+            ? questions
+            : [data.questions.trim()];
+
+        finalQuestions.forEach((question, index) => {
+
+            const card = document.createElement("div");
+            card.className = "question-card";
+
+            const questionHeading = document.createElement("h3");
+            questionHeading.textContent = "Question " + (index + 1);
+
+            const questionText = document.createElement("p");
+            questionText.textContent = question.replace(/^\d+[\.\):]\s*/, "");
+
+            const answerBox = document.createElement("textarea");
+            answerBox.className = "answer-input";
+            answerBox.placeholder = "Write your answer here...";
+
+            const evaluateButton = document.createElement("button");
+            evaluateButton.className = "primary-button";
+            evaluateButton.textContent = "Evaluate Answer";
+
+            const evaluationBox = document.createElement("div");
+            evaluationBox.className = "evaluation-result";
+
+            evaluateButton.addEventListener("click", async () => {
+
+                const answer = answerBox.value.trim();
+
+                if (!answer) {
+                    evaluationBox.textContent = "Please write your answer first.";
+                    return;
+                }
+
+                evaluateButton.disabled = true;
+                evaluateButton.textContent = "Evaluating...";
+                evaluationBox.textContent = "AI is checking your answer...";
+
+                const evaluationData = new FormData();
+                evaluationData.append("notes", selectedNotes);
+                evaluationData.append("question", questionText.textContent);
+                evaluationData.append("student_answer", answer);
+
+                try {
+
+                    const evaluationResponse = await fetch(
+                        `${API_URL}/evaluate-notes-answer`,
+                        {
+                            method: "POST",
+                            body: evaluationData
+                        }
+                    );
+
+                    const evaluation = await evaluationResponse.json();
+
+                    if (!evaluationResponse.ok) {
+                        throw new Error(
+                            evaluation.detail || "Evaluation failed."
+                        );
+                    }
+
+                    evaluationBox.textContent = evaluation.evaluation;
+
+                    if (evaluation.score !== null &&
+                        evaluation.score !== undefined) {
+
+                        const score = getNumericScore(evaluation.score);
+
+                        if (score !== null) {
+                            updateProgress(score);
+
+                            updateTopicProgress(
+                                evaluation.topic || "General",
+                                score
+                            );
+                        }
+                    }
+
+                } catch (error) {
+
+                    evaluationBox.textContent = "Error: " + error.message;
+                    console.error("NOTES EVALUATION ERROR:", error);
+
+                } finally {
+
+                    evaluateButton.disabled = false;
+                    evaluateButton.textContent = "Evaluate Again";
+
+                }
+
+            });
+
+            card.appendChild(questionHeading);
+            card.appendChild(questionText);
+            card.appendChild(answerBox);
+            card.appendChild(evaluateButton);
+            card.appendChild(evaluationBox);
+
+            practiceContainer.appendChild(card);
+
+        });
+
+        notesResults.appendChild(practiceContainer);
+
+        button.textContent = "Questions Generated!";
+
+    } catch (error) {
+
+        button.textContent = "Try Again";
+        alert("Error: " + error.message);
+        console.error(error);
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+}
+
+
+// ==========================================
+// 18. AI TUTOR FOR PASTED NOTES
+// ==========================================
+
+function createNotesTutor() {
+
+    if (document.getElementById("notesTutorArea")) return;
+
+    const tutorArea = document.createElement("div");
+    tutorArea.id = "notesTutorArea";
+    tutorArea.style.marginTop = "25px";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Ask AI About Your Notes";
+
+    const questionInput = document.createElement("textarea");
+    questionInput.id = "notesQuestion";
+    questionInput.rows = 3;
+    questionInput.placeholder = "Ask anything from your pasted notes...";
+    questionInput.className = "answer-input";
+
+    const askButton = document.createElement("button");
+    askButton.className = "primary-button";
+    askButton.textContent = "Ask Notes Tutor";
+
+    const answerBox = document.createElement("div");
+    answerBox.id = "notesTutorAnswer";
+    answerBox.className = "tutor-answer";
+    answerBox.style.marginTop = "15px";
+
+    tutorArea.appendChild(heading);
+    tutorArea.appendChild(questionInput);
+    tutorArea.appendChild(askButton);
+    tutorArea.appendChild(answerBox);
+
+    notesResults.appendChild(tutorArea);
+
+    askButton.addEventListener("click", async () => {
+
+        const question = questionInput.value.trim();
+
+        if (!question) {
+            answerBox.textContent = "Please enter your question.";
+            return;
+        }
+
+        askButton.disabled = true;
+        askButton.textContent = "Thinking...";
+        answerBox.textContent = "AI Tutor is preparing your answer...";
+
+        const formData = new FormData();
+
+        formData.append("notes", selectedNotes);
+        formData.append("question", question);
+
+        const languageSelect = document.getElementById("languageSelect");
+
+        formData.append(
+            "language",
+            languageSelect ? languageSelect.value : "English"
+        );
+
+        try {
+
+            const response = await fetch(`${API_URL}/ask-notes`, {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "AI Tutor request failed.");
+            }
+
+            answerBox.textContent = data.answer;
+
+        } catch (error) {
+
+            answerBox.textContent = "Error: " + error.message;
+            console.error("NOTES TUTOR ERROR:", error);
+
+        } finally {
+
+            askButton.disabled = false;
+            askButton.textContent = "Ask Notes Tutor";
+
+        }
+
+    });
+
+}
