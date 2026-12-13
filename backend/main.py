@@ -50,11 +50,11 @@ app.add_middleware(
         "http://127.0.0.1:5500",
         "http://localhost:5500"
     ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 MODEL_NAME = "gemini-3.5-flash-lite"
 # ==================================
 # STUDYMATE AI AUTHENTICATION
